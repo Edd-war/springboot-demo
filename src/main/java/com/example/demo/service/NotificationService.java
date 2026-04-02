@@ -99,7 +99,9 @@ public class NotificationService {
             );
 
             // Enviamos la notificación al topic SNS
-            snsTemplate.sendNotification(TOPIC_ARN, message, "Nuevo Cliente Registrado");
+            if (message != null && TOPIC_ARN != null) {
+                snsTemplate.sendNotification(TOPIC_ARN, message, "Nuevo Cliente Registrado");
+            }
 
             // Log para debugging (aparece en CloudWatch cuando corre en Lambda)
             System.out.println("✅ Notificación de creación enviada para: " + client.getName());
@@ -148,8 +150,9 @@ public class NotificationService {
             );
 
             // Para actualización, usamos el mismo sendNotification pero con subject diferente.
-            // Esto permite a los suscriptores de email diferenciar creaciones de actualizaciones.
-            snsTemplate.sendNotification(TOPIC_ARN, message, "Cliente Actualizado");
+            if (message != null && TOPIC_ARN != null) {
+                snsTemplate.sendNotification(TOPIC_ARN, message, "Cliente Actualizado");
+            }
 
             System.out.println("✅ Notificación de actualización enviada para: " + client.getName());
 
